@@ -5,14 +5,18 @@ extends CharacterBody3D
 @onready var camera : Camera3D = $"NeckPivot/Camera3D"
 @onready var collision_body : CollisionShape3D = $"BodyCollision"
 @onready var mesh : MeshInstance3D = $"MeshInstance3D"
+@onready var crouch_raycast : RayCast3D = $BodyCollision/CrouchRaycast
 
 # Movement
 var base_speed = 0.0
 @export var walk_speed = 5.0
-@export var sprint_speed = walk_speed * 1.75
+@export var sprint_speed = walk_speed * 2.0
 @export var crouch_speed = walk_speed * 0.5
 var is_sprinting = false
 var is_crouching = false
+var default_height = 2.0
+var crouch_height = 1.0
+var is_valid_uncrouch = true
 
 # Jump
 @export var jump_strength = 5
@@ -21,6 +25,9 @@ var is_grounded = false # Used later for manual jump rules
 # Mouse
 @export var mouse_sensitivity = 0.005
 var is_mouse_visible = false
+
+# Global
+var lerp_duration = 10.0
 
 func _ready() -> void:
 	base_speed = walk_speed
@@ -31,6 +38,13 @@ func _process(delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
+	var body = null
+	if crouch_raycast.is_colliding():
+		body = crouch_raycast.get_collider()
+		if body.is_in_group("obstacles"):
+			is_valid_uncrouch = false
+	else:
+		is_valid_uncrouch = true
 	_handle_character_movement(delta)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -51,26 +65,35 @@ func _handle_character_movement(delta: float):
 	# Handle Movement Speed
 	if Input.is_action_pressed("key_shift"):
 		is_sprinting = true
-		is_crouching = false
-	if Input.is_action_just_released("key_shift"):
+	else:
 		is_sprinting = false
 	if Input.is_action_pressed("key_ctrl"):
 		is_crouching = true
 		is_sprinting = false
-	if Input.is_action_just_released("key_ctrl"):
-		is_crouching = false
-		
-	if is_sprinting:
+	else:
+		if is_valid_uncrouch:
+			is_crouching = false
+	
+	# DEBUG
+	if is_sprinting and not is_crouching:
 		base_speed = sprint_speed
-	elif is_crouching:
-		base_speed = crouch_speed
 	else:
 		base_speed = walk_speed
+	
+	if is_crouching and not is_sprinting:
+		base_speed = crouch_speed
+		collision_body.shape.height = move_toward(collision_body.shape.height, crouch_height, lerp_duration * delta)
+		neck_pivot.position.y = move_toward(neck_pivot.position.y, -0.5, lerp_duration * delta)
+	else:
+		if is_valid_uncrouch:
+			collision_body.shape.height = move_toward(collision_body.shape.height, default_height, lerp_duration * delta)
+			neck_pivot.position.y = move_toward(neck_pivot.position.y, 0.0, lerp_duration * delta)
+			base_speed = walk_speed
 
 	# Handle Jumping
 	# Add the gravity.
 	if not is_on_floor():
-		velocity += get_gravity() * delta * 1.5
+		velocity += get_gravity() * delta
 
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():

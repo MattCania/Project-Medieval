@@ -20,6 +20,10 @@ config/icon="res://icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+obstacles="Anything involving: obstacles, walls, roofs, etc..."
+
 [input]
 
 key_forward={
@@ -106,6 +110,7 @@ key_esc={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+3d/default_gravity=10.0
 
 [rendering]
 
