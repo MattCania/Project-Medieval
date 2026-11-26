@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://e2nvrqwhjekn"]
+
+[ext_resource type="Script" uid="uid://dq3k5w5y2vghn" path="res://scripts/player/player.gd" id="1_rp718"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s1fef"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_s1fef"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s1fef"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=154402764]
+script = ExtResource("1_rp718")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=2132508359]
+shape = SubResource("CylinderShape3D_s1fef")
+
+[node name="NeckPivot" type="Node3D" parent="." unique_id=2072523807]
+
+[node name="Camera3D" type="Camera3D" parent="NeckPivot" unique_id=1025617587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NeckPivot" unique_id=238254731]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1, -0.5)
+mesh = SubResource("PrismMesh_s1fef")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=678158581]
+mesh = SubResource("CylinderMesh_s1fef")
