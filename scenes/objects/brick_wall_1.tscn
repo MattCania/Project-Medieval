@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cdg3tkqq55pxg"]
+
+[ext_resource type="Material" uid="uid://divpuophoeixd" path="res://assets/textures/bricks/Bricks008_1K-JPG.tres" id="1_ufmkv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_khhxn"]
+material = ExtResource("1_ufmkv")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_u67lr"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="BrickWall1" type="MeshInstance3D" unique_id=57318056]
+transform = Transform3D(2, 0, 0, 0, 3, 0, 0, 0, 0.099999964, 0, 0, 0)
+mesh = SubResource("BoxMesh_khhxn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=624860218]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=240277827]
+shape = SubResource("ConcavePolygonShape3D_u67lr")

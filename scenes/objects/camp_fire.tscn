@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dgip8dkg78ja"]
+
+[ext_resource type="PackedScene" uid="uid://capmveapjud3" path="res://assets/object/Light/CampFire.glb" id="1_ysr7y"]
+[ext_resource type="Script" uid="uid://dslpfh2iemfts" path="res://scripts/objects/camp_fire.gd" id="2_mb6dy"]
+[ext_resource type="Texture2D" uid="uid://2ehgkrdy576q" path="res://assets/images/smoke_01.png" id="2_qmnqd"]
+
+[sub_resource type="Gradient" id="Gradient_qmnqd"]
+offsets = PackedFloat32Array(0, 0.9337748)
+colors = PackedColorArray(0.75, 0.525, 0, 1, 1, 0, 0.016666412, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qplpd"]
+gradient = SubResource("Gradient_qmnqd")
+
+[sub_resource type="Curve" id="Curve_mb6dy"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.31073445, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_x6dvu"]
+curve = SubResource("Curve_mb6dy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8lor0"]
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+angular_velocity_min = -50.000015
+angular_velocity_max = 49.99998
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 0.99999774
+linear_accel_max = 1.9999977
+scale_min = 2.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_x6dvu")
+color_ramp = SubResource("GradientTexture1D_qplpd")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d450e"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_qmnqd")
+texture_filter = 0
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_qmnqd"]
+material = SubResource("StandardMaterial3D_d450e")
+size = Vector2(2, 2)
+
+[sub_resource type="Gradient" id="Gradient_mb6dy"]
+offsets = PackedFloat32Array(0.33112583, 0.6754967, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.5254902, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8lor0"]
+gradient = SubResource("Gradient_mb6dy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d450e"]
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, 1, 0)
+spread = 5.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+angular_velocity_min = 0.9999839
+angular_velocity_max = 4.999984
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 0.99999774
+linear_accel_max = 0.99999774
+scale_min = 0.5
+scale_max = 0.5
+color_ramp = SubResource("GradientTexture1D_8lor0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6dvu"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_qmnqd")
+texture_filter = 0
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_x6dvu"]
+material = SubResource("StandardMaterial3D_x6dvu")
+size = Vector2(2, 2)
+
+[node name="CampFire" unique_id=1830187830 instance=ExtResource("1_ysr7y")]
+script = ExtResource("2_mb6dy")
+
+[node name="Cube_001" parent="." index="0" unique_id=497025627]
+transform = Transform3D(0.2, 0, 0, 0, 0.4, 0, 0, 0, 0.2, -0.011396855, 0, 0)
+
+[node name="Flames" type="GPUParticles3D" parent="." index="1" unique_id=770181631]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.10187793, 0.61645305, -0.079904795)
+process_material = SubResource("ParticleProcessMaterial_8lor0")
+draw_pass_1 = SubResource("QuadMesh_qmnqd")
+
+[node name="Smoke" type="GPUParticles3D" parent="." index="2" unique_id=1131573850]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.30105925, 0)
+amount = 10
+lifetime = 5.0
+speed_scale = 1.66
+process_material = SubResource("ParticleProcessMaterial_d450e")
+draw_pass_1 = SubResource("QuadMesh_x6dvu")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="3" unique_id=650887181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53181565, 0)
+light_color = Color(0.9951748, 0.60791755, 3.85046e-07, 1)
+light_energy = 2.0

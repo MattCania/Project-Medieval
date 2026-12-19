@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://co41tuxw6o4t3"]
+
+[ext_resource type="PackedScene" uid="uid://cxfkx7t44v5mo" path="res://assets/object/Foliage/Dead_Bush.glb" id="1_5tngw"]
+
+[node name="Dead_Bush" unique_id=1941904664 instance=ExtResource("1_5tngw")]

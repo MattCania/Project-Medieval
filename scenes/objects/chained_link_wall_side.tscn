@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cdlsq1l1cnvnt"]
+
+[ext_resource type="PackedScene" uid="uid://bh453p5sik614" path="res://assets/object/Chain-Linked Walls/Chained-Link Wall Side.glb" id="1_gcd7v"]
+
+[node name="Chained-Link Wall Side" unique_id=1401282658 instance=ExtResource("1_gcd7v")]

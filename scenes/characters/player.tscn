@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://e2nvrqwhjekn"]
+
+[ext_resource type="Script" uid="uid://dq3k5w5y2vghn" path="res://scripts/player/player.gd" id="1_rp718"]
+[ext_resource type="PackedScene" uid="uid://2gwoh6xeydy8" path="res://scenes/objects/axe.tscn" id="2_76oj4"]
+[ext_resource type="Texture2D" uid="uid://blldkdlk4hfyr" path="res://assets/images/interact_hand.png" id="2_yewv4"]
+[ext_resource type="PackedScene" uid="uid://3fllhvjxm4st" path="res://scenes/ui/player_ui.tscn" id="4_dyp2m"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s1fef"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_s1fef"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_76oj4"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_yewv4")
+texture_filter = 0
+use_z_clip_scale = true
+z_clip_scale = 0.01
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_khhxn"]
+material = SubResource("StandardMaterial3D_76oj4")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s1fef"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=154402764 groups=["entity", "player"]]
+script = ExtResource("1_rp718")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=2132508359]
+shape = SubResource("CylinderShape3D_s1fef")
+
+[node name="CrouchRaycast" type="RayCast3D" parent="BodyCollision" unique_id=1003903746]
+transform = Transform3D(-25, -1.509958e-07, 0, 3.774895e-06, -1, 0, 0, 0, 25, 0, 0, 0)
+
+[node name="NeckPivot" type="Node3D" parent="." unique_id=2072523807]
+
+[node name="Head" type="MeshInstance3D" parent="NeckPivot" unique_id=238254731]
+transform = Transform3D(4.3711392e-08, 8.742278e-08, 1, -1, 4.3711392e-08, 4.3711385e-08, -4.3711385e-08, -1, 8.742278e-08, 0, 1, 0)
+layers = 512
+sorting_offset = 1.0
+mesh = SubResource("PrismMesh_s1fef")
+
+[node name="Camera3D" type="Camera3D" parent="NeckPivot" unique_id=1025617587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+cull_mask = 1047583
+
+[node name="HandPivot" type="Node3D" parent="NeckPivot" unique_id=298445708]
+
+[node name="DebugFlashLight" type="SpotLight3D" parent="NeckPivot/HandPivot" unique_id=1517595706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1308446, 0, 0)
+light_color = Color(0.68613493, 0.65550035, 0.41183338, 1)
+light_energy = 0.0
+spot_range = 10.0
+spot_angle = 90.0
+
+[node name="Hands" type="MeshInstance3D" parent="NeckPivot/HandPivot" unique_id=1054063807]
+transform = Transform3D(1, 8.742277e-08, 8.7422784e-08, 8.742278e-08, 4.3711395e-08, -1, -8.742278e-08, 1, 4.371139e-08, 0.89336133, 0.68119574, -1.3657761)
+visible = false
+mesh = SubResource("PlaneMesh_khhxn")
+
+[node name="Equipped Tools" type="Node3D" parent="NeckPivot/HandPivot" unique_id=403741049]
+transform = Transform3D(-0.93822116, 0, -0.34603614, 0, 1, 0, 0.34603614, 0, -0.93822116, 0.6243197, 0.35610145, -1)
+
+[node name="Axe" parent="NeckPivot/HandPivot/Equipped Tools" unique_id=1751429560 groups=["tools"] instance=ExtResource("2_76oj4")]
+transform = Transform3D(0.2, 0, 0, 0, 0.20000005, 0, 0, 0, 0.2, 0, 0, 0)
+top_level = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=678158581]
+layers = 512
+sorting_offset = 1.0
+mesh = SubResource("CylinderMesh_s1fef")
+
+[node name="Others" type="Node3D" parent="." unique_id=233907355]
+
+[node name="PlayerUi" parent="." unique_id=1072153298 instance=ExtResource("4_dyp2m")]
+mouse_filter = 1

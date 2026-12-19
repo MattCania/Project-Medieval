@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://2gwoh6xeydy8"]
+
+[ext_resource type="PackedScene" uid="uid://cfdyqspmshvtn" path="res://assets/object/Axe/Axe.glb" id="1_dbeo2"]
+[ext_resource type="Script" uid="uid://cxwbc1mnt4tpj" path="res://scripts/objects/axe.gd" id="2_guwk8"]
+
+[sub_resource type="Animation" id="Animation_guwk8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dbeo2"]
+resource_name = "axe_hit"
+length = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.028890224, 0.07906798, 0.23333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -0.19682032), Vector3(0, 0, 0.5965773), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.028890224, 0.07906798, 0.23333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.27256295, 0, 0), Vector3(1.0162255, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"enable_damage"
+}, {
+"args": [],
+"method": &"disable_damage"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_guwk8"]
+_data = {
+&"RESET": SubResource("Animation_guwk8"),
+&"axe_hit": SubResource("Animation_dbeo2")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_guwk8"]
+
+[node name="Axe" unique_id=1751429560 instance=ExtResource("1_dbeo2")]
+transform = Transform3D(0.20000002, 0, 0, 0, 0.19999994, 0, 0, 0, 0.20000002, 0, 0, 0)
+top_level = true
+script = ExtResource("2_guwk8")
+
+[node name="Cube_001" parent="." index="0" unique_id=1081886529]
+transform = Transform3D(0.29999998, 0, 0, 0, 0.5249999, 0, 0, 0, 0.4186311, 0, -0.73993206, -0.5102408)
+
+[node name="Head" parent="." index="1" unique_id=1663404520]
+transform = Transform3D(-0.26185486, -4.8073368e-08, 0, 2.289208e-08, -0.5498952, 0, 0, 0, 0.71486384, 0, 4.875619, 0.24426068)
+
+[node name="Head_001" parent="." index="2" unique_id=1254506412]
+transform = Transform3D(-0.26185486, -4.8073368e-08, 0, 2.289208e-08, -0.5498952, 0, 0, 0, 0.71486384, 0, 4.875619, 0.24426068)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3" unique_id=823653664]
+libraries/ = SubResource("AnimationLibrary_guwk8")
+
+[node name="Hitbox" type="Area3D" parent="." index="4" unique_id=605525437 groups=["tools"]]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999997, 0, 5.118664, 1.4339381)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" index="0" unique_id=1465634285]
+transform = Transform3D(1, 0, 0, 0, 1.7889042, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_guwk8")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

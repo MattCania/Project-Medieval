@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b1neng06lvmcr"]
+
+[ext_resource type="Texture2D" uid="uid://d4i4sgvleybnx" path="res://assets/textures/tiles/Concrete033_1K-JPG_AmbientOcclusion.jpg" id="AmbientOcclusion"]
+[ext_resource type="Texture2D" uid="uid://cew7un16i7g0q" path="res://assets/textures/tiles/Concrete033_1K-JPG_Color.jpg" id="Color"]
+[ext_resource type="Texture2D" uid="uid://5eglcgtag8gj" path="res://assets/textures/tiles/Concrete033_1K-JPG_Displacement.jpg" id="Displacement"]
+[ext_resource type="Texture2D" uid="uid://cr5ugryst1wnv" path="res://assets/textures/tiles/Concrete033_1K-JPG_NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" uid="uid://dba7uwd1777j4" path="res://assets/textures/tiles/Concrete033_1K-JPG_Roughness.jpg" id="Roughness"]
+
+[resource]
+albedo_texture = ExtResource("Color")
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+ao_enabled = true
+ao_texture = ExtResource("AmbientOcclusion")
+ao_texture_channel = 4
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("Displacement")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://8lu28x32tqun"]
+
+[ext_resource type="Material" path="res://assets/textures/tiles/Concrete033_1K-JPG.tres" id="1_whsxr"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_s1fef"]
+material = ExtResource("1_whsxr")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lgo23"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[node name="TilesFloor1" type="MeshInstance3D" unique_id=390959732]
+mesh = SubResource("PlaneMesh_s1fef")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=347794204]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1965464527]
+shape = SubResource("ConcavePolygonShape3D_lgo23")

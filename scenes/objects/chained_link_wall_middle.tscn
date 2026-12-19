@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bsk8fd4jjqfw0"]
+
+[ext_resource type="PackedScene" uid="uid://buhhylo6iay07" path="res://assets/object/Chain-Linked Walls/Chained-Link Wall Middle.glb" id="1_0vjuq"]
+
+[node name="Chained-Link Wall Middle" unique_id=1302483180 instance=ExtResource("1_0vjuq")]
+
+[node name="Cylinder" parent="." index="1" unique_id=937663015]
+transform = Transform3D(0.5, 0, 0, 0, -1.0578157e-06, -0.5, 0, 24.2, -2.1855694e-08, 0, 32.27399, -25)
+
+[node name="Cylinder_001" parent="." index="2" unique_id=1149687324]
+transform = Transform3D(0.5, 0, 0, 0, -1.0578157e-06, -0.5, 0, 24.2, -2.1855694e-08, 0, -0.72600937, -25)

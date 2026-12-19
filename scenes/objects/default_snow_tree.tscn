@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://yp1ih2b8pwwo"]
+
+[ext_resource type="PackedScene" uid="uid://ckffsy0gc05vm" path="res://assets/object/Trees/Default_Snow_Tree.glb" id="1_nwp0x"]
+[ext_resource type="Script" uid="uid://beqdvx0rwfmne" path="res://scripts/objects/default_snow_tree.gd" id="2_g525s"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s1fef"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g525s"]
+radius = 2.0
+
+[node name="Default_Snow_Tree" unique_id=773348177 groups=["trees"] instance=ExtResource("1_nwp0x")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("2_g525s")
+
+[node name="leaves" parent="." index="0" unique_id=1241199128]
+transform = Transform3D(5.105, 0, 0, 0, 5.105, 0, 0, 0, 5.105, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=1954392174 groups=["trees"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=571675567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_s1fef")
+
+[node name="Area3D" type="Area3D" parent="." index="3" unique_id=1477823267 groups=["player", "trees"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1022896141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_s1fef")
+
+[node name="PlayerDetection" type="Area3D" parent="." index="4" unique_id=1825122325]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetection" index="0" unique_id=1025220180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_g525s")
+
+[connection signal="body_entered" from="PlayerDetection" to="." method="_on_player_detection_body_entered"]

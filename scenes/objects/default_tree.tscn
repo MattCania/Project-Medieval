@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://m1nmo6o3jchb"]
+
+[ext_resource type="PackedScene" uid="uid://bwr4hacu5ur2u" path="res://assets/object/Trees/Default_Tree.glb" id="1_262sg"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s1fef"]
+
+[node name="Default_Tree" unique_id=1020458012 instance=ExtResource("1_262sg")]
+transform = Transform3D(7.44, 0, 0, 0, 7.44, 0, 0, 0, 7.44, 0, 0, 0)
+
+[node name="tree" parent="." index="0" unique_id=1152486610]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=128940402]
+transform = Transform3D(0.555, 0, 0, 0, 0.555, 0, 0, 0, 0.555, 0, 0.5618057, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=710097912]
+shape = SubResource("CylinderShape3D_s1fef")

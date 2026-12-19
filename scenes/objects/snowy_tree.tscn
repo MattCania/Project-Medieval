@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b8jydctjapu6l"]
+
+[ext_resource type="PackedScene" uid="uid://ckffsy0gc05vm" path="res://assets/object/Trees/Default_Snow_Tree.glb" id="1_lpsgh"]
+
+[node name="Default_Snow_Tree" unique_id=773348177 instance=ExtResource("1_lpsgh")]
