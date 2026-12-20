@@ -2,11 +2,33 @@
 
 [ext_resource type="PackedScene" uid="uid://ckffsy0gc05vm" path="res://assets/object/Trees/Default_Snow_Tree.glb" id="1_nwp0x"]
 [ext_resource type="Script" uid="uid://beqdvx0rwfmne" path="res://scripts/objects/default_snow_tree.gd" id="2_g525s"]
+[ext_resource type="Texture2D" uid="uid://2ehgkrdy576q" path="res://assets/images/smoke_01.png" id="3_3hbny"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_s1fef"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g525s"]
-radius = 2.0
+radius = 1.5
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_073gi"]
+emission_shape_scale = Vector3(2, 2, 2)
+angle_min = 1.0728835e-05
+angle_max = 180.00002
+direction = Vector3(1, 1, 1)
+spread = 180.0
+flatness = 1.0
+initial_velocity_max = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tavqs"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.26, 0.20366666, 0, 1)
+albedo_texture = ExtResource("3_3hbny")
+texture_filter = 0
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_3hbny"]
+material = SubResource("StandardMaterial3D_tavqs")
 
 [node name="Default_Snow_Tree" unique_id=773348177 groups=["trees"] instance=ExtResource("1_nwp0x")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
@@ -33,4 +55,14 @@ shape = SubResource("CylinderShape3D_s1fef")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_g525s")
 
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." index="5" unique_id=1629031708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+emitting = false
+amount = 50
+lifetime = 0.7
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_073gi")
+draw_pass_1 = SubResource("QuadMesh_3hbny")
+
 [connection signal="body_entered" from="PlayerDetection" to="." method="_on_player_detection_body_entered"]
+[connection signal="body_exited" from="PlayerDetection" to="." method="_on_player_detection_body_exited"]

@@ -85,17 +85,19 @@ _data = {
 
 [node name="Axe" unique_id=1751429560 instance=ExtResource("1_dbeo2")]
 transform = Transform3D(0.20000002, 0, 0, 0, 0.19999994, 0, 0, 0, 0.20000002, 0, 0, 0)
-top_level = true
 script = ExtResource("2_guwk8")
 
 [node name="Cube_001" parent="." index="0" unique_id=1081886529]
 transform = Transform3D(0.29999998, 0, 0, 0, 0.5249999, 0, 0, 0, 0.4186311, 0, -0.73993206, -0.5102408)
+layers = 2
 
 [node name="Head" parent="." index="1" unique_id=1663404520]
 transform = Transform3D(-0.26185486, -4.8073368e-08, 0, 2.289208e-08, -0.5498952, 0, 0, 0, 0.71486384, 0, 4.875619, 0.24426068)
+layers = 2
 
 [node name="Head_001" parent="." index="2" unique_id=1254506412]
 transform = Transform3D(-0.26185486, -4.8073368e-08, 0, 2.289208e-08, -0.5498952, 0, 0, 0, 0.71486384, 0, 4.875619, 0.24426068)
+layers = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3" unique_id=823653664]
 libraries/ = SubResource("AnimationLibrary_guwk8")

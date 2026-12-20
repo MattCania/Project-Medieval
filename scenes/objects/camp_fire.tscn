@@ -40,7 +40,6 @@ transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("2_qmnqd")
-texture_filter = 0
 billboard_mode = 3
 
 [sub_resource type="QuadMesh" id="QuadMesh_qmnqd"]
@@ -75,14 +74,15 @@ transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("2_qmnqd")
-texture_filter = 0
 billboard_mode = 3
 
 [sub_resource type="QuadMesh" id="QuadMesh_x6dvu"]
 material = SubResource("StandardMaterial3D_x6dvu")
 size = Vector2(2, 2)
 
-[node name="CampFire" unique_id=1830187830 instance=ExtResource("1_ysr7y")]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dyp2m"]
+
+[node name="CampFire" unique_id=1830187830 groups=["interactable"] instance=ExtResource("1_ysr7y")]
 script = ExtResource("2_mb6dy")
 
 [node name="Cube_001" parent="." index="0" unique_id=497025627]
@@ -101,7 +101,13 @@ speed_scale = 1.66
 process_material = SubResource("ParticleProcessMaterial_d450e")
 draw_pass_1 = SubResource("QuadMesh_x6dvu")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." index="3" unique_id=650887181]
+[node name="FlameLight" type="OmniLight3D" parent="." index="3" unique_id=650887181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53181565, 0)
 light_color = Color(0.9951748, 0.60791755, 3.85046e-07, 1)
 light_energy = 2.0
+
+[node name="InteractArea" type="Area3D" parent="." index="4" unique_id=732186861 groups=["interactable"]]
+
+[node name="InteractCollision" type="CollisionShape3D" parent="InteractArea" index="0" unique_id=1588176521]
+transform = Transform3D(2, 0, 0, 0, 0.5, 0, 0, 0, 2, 0.08188987, 0.56345665, -0.15753603)
+shape = SubResource("CylinderShape3D_dyp2m")

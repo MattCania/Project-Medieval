@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ddgde7o6c0n84"]
+
+[ext_resource type="PackedScene" uid="uid://dtmdv0ohfdjww" path="res://scenes/objects/pickable_log.tscn" id="1_rulj6"]
+[ext_resource type="Script" uid="uid://c5tji0hs14x2i" path="res://scripts/objects/pickable_log.gd" id="1_yyy3i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yyy3i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dqtyn"]
+
+[node name="RigidLog" type="RigidBody3D" unique_id=1247778779 groups=["pickable"]]
+script = ExtResource("1_yyy3i")
+
+[node name="Pickable_Log" parent="." unique_id=1738883537 instance=ExtResource("1_rulj6")]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=680781434 groups=["pickable"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1036053090]
+shape = SubResource("BoxShape3D_yyy3i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=251277058]
+transform = Transform3D(0.7755, 0, 0, 0, 0.26949033, 0, 0, 0, 0.235, 0, 0, 0)
+shape = SubResource("BoxShape3D_dqtyn")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

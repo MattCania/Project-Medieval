@@ -1,17 +1,14 @@
 [gd_scene format=3 uid="uid://dtmdv0ohfdjww"]
 
 [ext_resource type="PackedScene" uid="uid://3yassvirrjys" path="res://assets/object/Pickable/Pickable_Log.glb" id="1_q23lo"]
-[ext_resource type="Script" uid="uid://c5tji0hs14x2i" path="res://scenes/objects/pickable_log.gd" id="2_tpbdu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ap13j"]
 
 [node name="Pickable_Log" unique_id=1738883537 groups=["pickable"] instance=ExtResource("1_q23lo")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
-script = ExtResource("2_tpbdu")
 
 [node name="Area3D" type="Area3D" parent="." index="1" unique_id=1347924069 groups=["pickable"]]
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=509744088]
 shape = SubResource("BoxShape3D_ap13j")
-
-[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

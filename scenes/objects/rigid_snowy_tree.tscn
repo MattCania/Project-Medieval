@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://cvkfa82sojqtl"]
 
-[ext_resource type="Script" uid="uid://dotykd15myq6c" path="res://scripts/objects/snowy_tree.gd" id="1_h2spo"]
 [ext_resource type="PackedScene" uid="uid://b8jydctjapu6l" path="res://scenes/objects/snowy_tree.tscn" id="2_fibjg"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_3hbny"]
 
 [node name="RigidBody3D" type="RigidBody3D" unique_id=1664642553]
-script = ExtResource("1_h2spo")
 
 [node name="Default_Snow_Tree" parent="." unique_id=773348177 instance=ExtResource("2_fibjg")]
 

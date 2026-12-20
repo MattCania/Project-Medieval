@@ -9,6 +9,8 @@
 
 [sub_resource type="PrismMesh" id="PrismMesh_s1fef"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_dyp2m"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_76oj4"]
 transparency = 1
 vertex_color_use_as_albedo = true
@@ -41,12 +43,24 @@ mesh = SubResource("PrismMesh_s1fef")
 
 [node name="Camera3D" type="Camera3D" parent="NeckPivot" unique_id=1025617587]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-cull_mask = 1047583
+cull_mask = 1048573
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="NeckPivot/Camera3D" unique_id=64483512]
+remote_path = NodePath("../../HandPivot/SubViewportContainer/SubViewport/HandCamera")
 
 [node name="HandPivot" type="Node3D" parent="NeckPivot" unique_id=298445708]
 
+[node name="Interaction" type="Area3D" parent="NeckPivot/HandPivot" unique_id=1137222292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)
+collision_layer = 3
+
+[node name="InteractionCollision" type="CollisionShape3D" parent="NeckPivot/HandPivot/Interaction" unique_id=1783690516]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 1.75, 0, 0, 0)
+shape = SubResource("BoxShape3D_dyp2m")
+
 [node name="DebugFlashLight" type="SpotLight3D" parent="NeckPivot/HandPivot" unique_id=1517595706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1308446, 0, 0)
+layers = 3
 light_color = Color(0.68613493, 0.65550035, 0.41183338, 1)
 light_energy = 0.0
 spot_range = 10.0
@@ -55,14 +69,29 @@ spot_angle = 90.0
 [node name="Hands" type="MeshInstance3D" parent="NeckPivot/HandPivot" unique_id=1054063807]
 transform = Transform3D(1, 8.742277e-08, 8.7422784e-08, 8.742278e-08, 4.3711395e-08, -1, -8.742278e-08, 1, 4.371139e-08, 0.89336133, 0.68119574, -1.3657761)
 visible = false
+layers = 2
 mesh = SubResource("PlaneMesh_khhxn")
 
 [node name="Equipped Tools" type="Node3D" parent="NeckPivot/HandPivot" unique_id=403741049]
 transform = Transform3D(-0.93822116, 0, -0.34603614, 0, 1, 0, 0.34603614, 0, -0.93822116, 0.6243197, 0.35610145, -1)
 
 [node name="Axe" parent="NeckPivot/HandPivot/Equipped Tools" unique_id=1751429560 groups=["tools"] instance=ExtResource("2_76oj4")]
-transform = Transform3D(0.2, 0, 0, 0, 0.20000005, 0, 0, 0, 0.2, 0, 0, 0)
-top_level = false
+transform = Transform3D(0.20000003, 0, 0, 0, 0.20000005, 0, 0, 0, 0.20000003, 0, 0, 0)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="NeckPivot/HandPivot" unique_id=108697204]
+offset_right = 1152.0
+offset_bottom = 648.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="NeckPivot/HandPivot/SubViewportContainer" unique_id=345975620]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="HandCamera" type="Camera3D" parent="NeckPivot/HandPivot/SubViewportContainer/SubViewport" unique_id=1201348367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+cull_mask = 1047554
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=678158581]
 layers = 512
@@ -73,3 +102,6 @@ mesh = SubResource("CylinderMesh_s1fef")
 
 [node name="PlayerUi" parent="." unique_id=1072153298 instance=ExtResource("4_dyp2m")]
 mouse_filter = 1
+
+[connection signal="area_entered" from="NeckPivot/HandPivot/Interaction" to="." method="_on_interaction_area_entered"]
+[connection signal="area_exited" from="NeckPivot/HandPivot/Interaction" to="." method="_on_interaction_area_exited"]

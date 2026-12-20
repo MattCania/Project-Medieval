@@ -21,8 +21,6 @@ Globals="*uid://du7mgqmk2pdxo"
 
 [display]
 
-window/size/viewport_width=384
-window/size/viewport_height=216
 window/size/window_width_override=1280
 window/size/window_height_override=768
 window/stretch/mode="viewport"
@@ -44,6 +42,7 @@ breakable=""
 trees=""
 player=""
 pickable=""
+interactable=""
 
 [input]
 

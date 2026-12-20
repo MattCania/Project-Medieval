@@ -10,11 +10,15 @@ extends CharacterBody3D
 @onready var debug_flashlight : SpotLight3D = $NeckPivot/HandPivot/DebugFlashLight
 @onready var hand_pivot: Node3D = $NeckPivot/HandPivot
 @onready var equipped_tools_node = $"NeckPivot/HandPivot/Equipped Tools"
+@onready var hand_camera = $"SubViewportContainer/SubViewport/HandCamera"
 
 # Head Bob
 @export var headbob_frequency = 2.0
 @export var headbob_amplitude = 0.1
 var headbob_time = 0.0
+
+# Hand Camera
+
 
 # Mechanics
 var flashlight_on = false
@@ -52,6 +56,7 @@ func _process(delta: float) -> void:
 		debug_flashlight.light_energy = 5.0
 	if !flashlight_on:
 		debug_flashlight.light_energy = 0.0
+	_handle_interaction()
 
 func _physics_process(delta: float) -> void:
 	var body = null
@@ -86,6 +91,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			equipped_tools_node.get_child(0).use()
 
 	_handle_mouse_movement(event)
+
 
 
 func _handle_character_movement(delta: float):
@@ -149,6 +155,7 @@ func _handle_mouse_movement(event: InputEvent):
 		camera.rotate_x(-event.relative.y * mouse_sensitivity)
 		hand_pivot.rotate_x(-event.relative.y * mouse_sensitivity)
 		hand_pivot.rotation.x = clamp(hand_pivot.rotation.x, deg_to_rad(-45), deg_to_rad(60))
+		
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-45), deg_to_rad(60))
 		
 func _handle_bobbing(delta: float):
@@ -158,3 +165,19 @@ func _handle_bobbing(delta: float):
 	headbob_position.x = cos(headbob_time * headbob_frequency / 2) * headbob_amplitude
 	
 	camera.transform.origin = headbob_position
+
+# Interaction
+
+var detected_object = null
+func _handle_interaction():
+	if Input.is_action_just_pressed("key_e"):
+		if detected_object != null and detected_object.has_method("interact"):
+			detected_object.interact()
+
+func _on_interaction_area_entered(area: Area3D) -> void:
+	if area.is_in_group("interactable"):
+		detected_object = area.get_parent()
+
+
+func _on_interaction_area_exited(area: Area3D) -> void:
+	detected_object = null
